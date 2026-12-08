@@ -1,0 +1,66 @@
+{
+  "name": "tree-sitter-narra",
+  "version": "0.1.0",
+  "description": "Narra grammar for tree-sitter",
+  "keywords": [
+    "incremental",
+    "narra",
+    "parsing",
+    "tree-sitter"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "mzwing"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mzwing/tree-sitter-narra.git"
+  },
+  "files": [
+    "grammar.js",
+    "grammar/**",
+    "tree-sitter.json",
+    "binding.gyp",
+    "prebuilds/**",
+    "bindings/node/*",
+    "queries/*",
+    "src/**",
+    "*.wasm"
+  ],
+  "type": "module",
+  "main": "bindings/node",
+  "types": "bindings/node",
+  "scripts": {
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix",
+    "typecheck": "tsc --noEmit",
+    "install": "node-gyp-build",
+    "prestart": "tree-sitter build --wasm",
+    "start": "tree-sitter playground",
+    "test": "node --test bindings/node/*_test.js"
+  },
+  "dependencies": {
+    "node-addon-api": "^8.5.0",
+    "node-gyp-build": "^4.8.4"
+  },
+  "devDependencies": {
+    "@mzwing/oxc-config": "^0.2.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "prebuildify": "^6.0.1",
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.27.1"
+  },
+  "peerDependencies": {
+    "tree-sitter": "^0.25.0"
+  },
+  "peerDependenciesMeta": {
+    "tree-sitter": {
+      "optional": true
+    }
+  },
+  "packageManager": "pnpm@12.28.0"
+}

@@ -1,0 +1,60 @@
+[build-system]
+build-backend = "setuptools.build_meta"
+requires = ["setuptools>=62.4.0", "wheel"]
+
+[project]
+authors = [{ name = "mzwing" }]
+classifiers = [
+  "Intended Audience :: Developers",
+  "Topic :: Software Development :: Compilers",
+  "Topic :: Text Processing :: Linguistic",
+  "Typing :: Typed",
+]
+description = "Narra grammar for tree-sitter"
+keywords = ["incremental", "parsing", "tree-sitter", "narra"]
+license.text = "MIT"
+name = "tree-sitter-narra"
+readme = "README.md"
+requires-python = ">=3.10"
+version = "0.1.0"
+
+[project.urls]
+Homepage = "https://github.com/mzwing/tree-sitter-narra"
+
+[project.optional-dependencies]
+core = ["tree-sitter>=0.25"]
+
+[dependency-groups]
+dev = ["setuptools>=62.4.0", "tree-sitter>=0.25", "typing-extensions>=4.10", "wheel"]
+
+[tool.uv]
+cache-keys = [
+  { file = "pyproject.toml" },
+  { file = "setup.py" },
+  { file = "src/**/*.c" },
+  { file = "src/**/*.h" },
+  { file = "bindings/python/**" },
+  { file = "queries/*.scm" },
+]
+
+[tool.cibuildwheel]
+build = "cp310-*"
+build-frontend = "build"
+
+[tool.ruff]
+line-length = 80
+indent-width = 4
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "COM812", # Conflicts with the formatter
+  "CPY001", # The project license covers all files
+  "D203", # Google style does not require a blank line before class docstrings
+  "D213", # Google style starts summaries on the first line
+  "INP001", # Tests can be discovered without package markers
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"

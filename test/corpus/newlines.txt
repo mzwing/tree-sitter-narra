@@ -1,0 +1,142 @@
+==================
+Newline boundaries
+==================
+function f(): int {
+  const x = a
+  (b)
+  const y = 1 +
+    2
+  if (a) { return x }
+  // comment
+  else { return y }
+  match (y) { _ => g() } h()
+  return x
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (type_identifier)
+    (block
+      (variable_declaration
+        (identifier)
+        (identifier))
+      (expression_statement
+        (parenthesized_expression
+          (identifier)))
+      (variable_declaration
+        (identifier)
+        (binary_expression
+          (integer)
+          (integer)))
+      (expression_statement
+        (if_expression
+          (identifier)
+          (block
+            (return_statement
+              (identifier)))
+          (comment)
+          (else_clause
+            (block
+              (return_statement
+                (identifier))))))
+      (expression_statement
+        (match_expression
+          (identifier)
+          (match_block
+            (match_arm
+              (wildcard_pattern)
+              (call_expression
+                (identifier)
+                (arguments))))))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments)))
+      (return_statement
+        (identifier)))))
+
+==================
+Continuation and template boundaries
+==================
+function f()
+  requires LIMIT
+{
+  const a = g(
+    1,
+    2)
+  const b = (a ?
+    1 :
+    2)
+  const c = tag`ok`
+  tag
+  `next`
+  const value = {
+    const n = f()
+    return n
+  }
+  if (a) { g() }
+  else { h() }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (requires_clause
+      (identifier))
+    (block
+      (variable_declaration
+        (identifier)
+        (call_expression
+          (identifier)
+          (arguments
+            (integer)
+            (integer))))
+      (variable_declaration
+        (identifier)
+        (parenthesized_expression
+          (ternary_expression
+            (identifier)
+            (integer)
+            (integer))))
+      (variable_declaration
+        (identifier)
+        (tagged_template
+          (identifier)
+          (template_string
+            (string_content))))
+      (expression_statement
+        (identifier))
+      (expression_statement
+        (template_string
+          (string_content)))
+      (variable_declaration
+        (identifier)
+        (block
+          (variable_declaration
+            (identifier)
+            (call_expression
+              (identifier)
+              (arguments)))
+          (return_statement
+            (identifier))))
+      (expression_statement
+        (if_expression
+          (identifier)
+          (block
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments))))
+          (else_clause
+            (block
+              (expression_statement
+                (call_expression
+                  (identifier)
+                  (arguments))))))))))

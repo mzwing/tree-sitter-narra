@@ -1,0 +1,43 @@
+[package]
+authors = ["mzwing"]
+autoexamples = false
+categories = ["parser-implementations", "parsing", "text-editors"]
+description = "Narra grammar for tree-sitter"
+edition = "2024"
+keywords = ["incremental", "parsing", "tree-sitter", "narra"]
+license = "MIT"
+name = "tree-sitter-narra"
+readme = "README.md"
+repository = "https://github.com/mzwing/tree-sitter-narra"
+version = "0.1.0"
+
+build = "bindings/rust/build.rs"
+# An include list makes Cargo walk .devenv, whose SDK symlinks loop; excluded dirs are never entered
+exclude = [
+  "/.*",
+  "/*.{gyp,json,lock,mod,nix,py,sum,toml,ts,txt,yaml}",
+  "!/Cargo.{lock,toml}",
+  "!/tree-sitter.json",
+  "/Makefile",
+  "/bindings/*",
+  "!/bindings/rust",
+  "/build",
+  "/node_modules",
+  "/scripts",
+  "/test",
+]
+
+[lib]
+path = "bindings/rust/lib.rs"
+
+[dependencies]
+tree-sitter-language = "0.1"
+
+[build-dependencies]
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = "0.27.1"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }

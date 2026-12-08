@@ -1,0 +1,46 @@
+==================
+Types
+==================
+type Handler = (x: int) => string
+type Pair = #[int, string]
+type Other = Module.Name
+function f<T: Show & Eq>(x: Array<T>): T { return x }
+
+---
+
+(source_file
+  (type_alias_declaration
+    (type_identifier)
+    (function_type
+      (function_type_parameter
+        (identifier)
+        (type_identifier))
+      (type_identifier)))
+  (type_alias_declaration
+    (type_identifier)
+    (tuple_type
+      (type_identifier)
+      (type_identifier)))
+  (type_alias_declaration
+    (type_identifier)
+    (scoped_type_identifier
+      (identifier)
+      (type_identifier)))
+  (function_declaration
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (identifier)
+        (type_identifier)
+        (type_identifier)))
+    (parameters
+      (parameter
+        (identifier)
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (type_identifier)))))
+    (type_identifier)
+    (block
+      (return_statement
+        (identifier)))))

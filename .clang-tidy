@@ -1,0 +1,11 @@
+# Tree-sitter fixes the scanner callback signatures
+Checks: '-*,google-*,bugprone-*,readability-*,misc-*,performance-*,cert-*,clang-analyzer-*,-readability-non-const-parameter'
+CheckOptions:
+  readability-identifier-naming.TypeCase: CamelCase
+  readability-identifier-naming.FunctionCase: CamelCase
+  readability-identifier-naming.FunctionIgnoredRegexp: '^(tree_sitter_narra.*|PyInit__binding)$'
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.ConstantCase: CamelCase
+  readability-identifier-naming.ConstantPrefix: k
+  readability-identifier-naming.EnumConstantCase: CamelCase
+  readability-identifier-naming.EnumConstantPrefix: k

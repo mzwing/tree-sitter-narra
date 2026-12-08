@@ -1,0 +1,5 @@
+export const commaSep1 = (rule: RuleOrLiteral) => seq(rule, repeat(seq(',', rule)), optional(','))
+export const commaSep = (rule: RuleOrLiteral) => optional(commaSep1(rule))
+export const sep1 = (rule: RuleOrLiteral, separator: RuleOrLiteral) => seq(rule, repeat(seq(separator, rule)))
+export const typeName = ($: GrammarSymbols<string>) => alias($.identifier, $.type_identifier)
+export const fieldName = ($: GrammarSymbols<string>) => alias($.identifier, $.field_identifier)

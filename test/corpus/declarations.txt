@@ -1,0 +1,173 @@
+==================
+Declarations
+==================
+import { of as take, from } from "lib"
+@const
+export function of<T: Show, const N: int, effect E>(escaping: int, escaping handler: () => void): int {
+  return escaping
+}
+struct Point { x: int, y: int }
+enum Option { None, Some(value: int) }
+type Name = string
+
+---
+
+(source_file
+  (import_declaration
+    (named_imports
+      (import_specifier
+        (identifier)
+        (identifier))
+      (import_specifier
+        (identifier)))
+    (string
+      (string_content)))
+  (function_declaration
+    (attribute
+      (identifier))
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (identifier)
+        (type_identifier))
+      (const_parameter
+        (identifier)
+        (type_identifier))
+      (effect_parameter
+        (identifier)))
+    (parameters
+      (parameter
+        (identifier)
+        (type_identifier))
+      (parameter
+        (identifier)
+        (function_type
+          (type_identifier))))
+    (type_identifier)
+    (block
+      (return_statement
+        (identifier))))
+  (struct_declaration
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (field_identifier)
+        (type_identifier))
+      (field_declaration
+        (field_identifier)
+        (type_identifier))))
+  (enum_declaration
+    (type_identifier)
+    (enum_variant_list
+      (enum_variant
+        (identifier))
+      (enum_variant
+        (identifier)
+        (field_declaration
+          (field_identifier)
+          (type_identifier)))))
+  (type_alias_declaration
+    (type_identifier)
+    (type_identifier)))
+
+==================
+Contracts and refinements
+==================
+distinct type Small = int
+  requires < 8
+trait Check {
+  function check(x: int): int
+}
+implement Check for Small {
+  function check(x: int): int
+    requires x > 0
+    requires x < LIMIT
+    ensures > 0
+  { return x }
+}
+
+---
+
+(source_file
+  (distinct_type_declaration
+    (type_identifier)
+    (type_identifier)
+    (refinement
+      (comparison_pattern
+        (integer))))
+  (trait_declaration
+    (type_identifier)
+    (declaration_list
+      (function_signature
+        (identifier)
+        (parameters
+          (parameter
+            (identifier)
+            (type_identifier)))
+        (type_identifier))))
+  (implement_declaration
+    (type_identifier)
+    (type_identifier)
+    (declaration_list
+      (function_declaration
+        (identifier)
+        (parameters
+          (parameter
+            (identifier)
+            (type_identifier)))
+        (type_identifier)
+        (requires_clause
+          (binary_expression
+            (identifier)
+            (integer)))
+        (requires_clause
+          (binary_expression
+            (identifier)
+            (identifier)))
+        (ensures_clause
+          (comparison_pattern
+            (integer)))
+        (block
+          (return_statement
+            (identifier)))))))
+
+==================
+Target attributes
+==================
+@target(os = Build.Os.Linux)
+function f() {}
+struct Fields {
+  x: int
+  requires: int
+  ensures: int
+}
+
+---
+
+(source_file
+  (function_declaration
+    (attribute
+      (identifier)
+      (attribute_arguments
+        (target_argument
+          (identifier)
+          (scoped_identifier
+            (scoped_identifier
+              (identifier)
+              (identifier))
+            (identifier)))))
+    (identifier)
+    (parameters)
+    (block))
+  (struct_declaration
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (field_identifier)
+        (type_identifier))
+      (field_declaration
+        (field_identifier)
+        (type_identifier))
+      (field_declaration
+        (field_identifier)
+        (type_identifier)))))

@@ -1,0 +1,169 @@
+==================
+Generic calls and literals
+==================
+function f() {
+  const x = Options.none<int>()
+  const y = pair<int, Array<string>>(1, [])
+  const z = first<Map<string, int>>(maps)
+  const c = a < b
+  const m = Map<string, int> {}
+  const p = Pair<int, string> { a: 1, b: "x" }
+  const q = A < B > c
+  g({ a: 1, ...b })
+  const o = {}
+  const h = (x: int) => { return x }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (variable_declaration
+        (identifier)
+        (call_expression
+          (member_expression
+            (identifier)
+            (property_identifier))
+          (type_arguments
+            (type_identifier))
+          (arguments)))
+      (variable_declaration
+        (identifier)
+        (call_expression
+          (identifier)
+          (type_arguments
+            (type_identifier)
+            (generic_type
+              (type_identifier)
+              (type_arguments
+                (type_identifier))))
+          (arguments
+            (integer)
+            (array_expression))))
+      (variable_declaration
+        (identifier)
+        (call_expression
+          (identifier)
+          (type_arguments
+            (generic_type
+              (type_identifier)
+              (type_arguments
+                (type_identifier)
+                (type_identifier))))
+          (arguments
+            (identifier))))
+      (variable_declaration
+        (identifier)
+        (binary_expression
+          (identifier)
+          (identifier)))
+      (variable_declaration
+        (identifier)
+        (struct_expression
+          (type_identifier)
+          (type_arguments
+            (type_identifier)
+            (type_identifier))
+          (field_initializer_list)))
+      (variable_declaration
+        (identifier)
+        (struct_expression
+          (type_identifier)
+          (type_arguments
+            (type_identifier)
+            (type_identifier))
+          (field_initializer_list
+            (field_initializer
+              (field_identifier)
+              (integer))
+            (field_initializer
+              (field_identifier)
+              (string
+                (string_content))))))
+      (variable_declaration
+        (identifier)
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (identifier))
+          (identifier)))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments
+            (struct_expression
+              (field_initializer_list
+                (field_initializer
+                  (field_identifier)
+                  (integer))
+                (spread_element
+                  (identifier)))))))
+      (variable_declaration
+        (identifier)
+        (struct_expression
+          (field_initializer_list)))
+      (variable_declaration
+        (identifier)
+        (arrow_function
+          (arrow_parameter
+            (identifier)
+            (type_identifier))
+          (block
+            (return_statement
+              (identifier))))))))
+
+==================
+Braces, maps and labeled blocks
+==================
+function f() {
+  const map = Map<string, int> { "a": 1, [key]: 2 }
+  const value = {
+    outer: for (const x of xs) { break outer }
+    return 1
+  }
+  const a = list.from
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (variable_declaration
+        (identifier)
+        (map_expression
+          (type_identifier)
+          (type_arguments
+            (type_identifier)
+            (type_identifier))
+          (map_entry
+            (string
+              (string_content))
+            (integer))
+          (map_entry
+            (computed_key
+              (identifier))
+            (integer))))
+      (variable_declaration
+        (identifier)
+        (block
+          (labeled_statement
+            (label)
+            (for_of_statement
+              (identifier)
+              (identifier)
+              (block
+                (break_statement
+                  (label)))))
+          (return_statement
+            (integer))))
+      (variable_declaration
+        (identifier)
+        (member_expression
+          (identifier)
+          (property_identifier))))))

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "narra",
+      "camelcase": "Narra",
+      "title": "Narra",
+      "scope": "source.narra",
+      "path": ".",
+      "file-types": ["nra"],
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm",
+      "injection-regex": "^narra$",
+      "class-name": "TreeSitterNarra"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Narra grammar for tree-sitter",
+    "authors": [{ "name": "mzwing" }],
+    "links": { "repository": "https://github.com/mzwing/tree-sitter-narra" }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "java": false,
+    "swift": false,
+    "zig": false
+  }
+}

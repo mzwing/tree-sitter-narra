@@ -1,0 +1,73 @@
+==================
+Statements and loops
+==================
+function f(xs: Array<int>) {
+  let x = 1
+  x += 2
+  x++
+  outer: while (x < 5) { x++ }
+  for (let i = 0; i < 4; i++) { continue }
+  for (const #[i, mutable item] of xs) { item = i }
+  unsafe { g() }
+  return x
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (type_identifier)))))
+    (block
+      (variable_declaration
+        (identifier)
+        (integer))
+      (compound_assignment_statement
+        (identifier)
+        (integer))
+      (increment_statement
+        (identifier))
+      (labeled_statement
+        (label)
+        (while_statement
+          (binary_expression
+            (identifier)
+            (integer))
+          (block
+            (increment_statement
+              (identifier)))))
+      (for_statement
+        (for_initializer
+          (identifier)
+          (integer))
+        (binary_expression
+          (identifier)
+          (integer))
+        (increment_statement
+          (identifier))
+        (block
+          (continue_statement)))
+      (for_of_statement
+        (tuple_pattern
+          (identifier)
+          (mutable_pattern
+            (identifier)))
+        (identifier)
+        (block
+          (assignment_statement
+            (identifier)
+            (identifier))))
+      (unsafe_block
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (arguments)))))
+      (return_statement
+        (identifier)))))

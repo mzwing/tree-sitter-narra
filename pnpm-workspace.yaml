@@ -1,0 +1,4 @@
+allowBuilds:
+  tree-sitter: true
+  # Only its dsl.d.ts types are used; devenv provides the CLI
+  tree-sitter-cli: false

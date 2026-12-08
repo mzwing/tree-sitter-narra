@@ -1,0 +1,34 @@
+/// Point documentation
+// <- comment.doc
+import { show } from "lib"
+// <- keyword
+struct Point {
+// <- keyword
+//           ^ punctuation.bracket
+  x: int,
+//^ property
+//   ^ type.builtin
+}
+enum Color { Red, Blue }
+//            ^ variant
+@const
+// <- attribute
+function draw<T>(point: Point): string {
+// <- keyword
+//       ^ function
+//            ^ type
+//               ^ variable.parameter
+  const value = 42
+//              ^ number
+  const flag = true
+//             ^ boolean
+  const missing = None
+//                ^ constant.builtin
+  const result = show(point.x)
+//               ^ function
+  const sum = value + 1
+//                  ^ operator
+  return `value ${value}`
+//       ^ string
+//              ^ punctuation.special
+}

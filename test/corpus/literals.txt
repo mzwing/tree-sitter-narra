@@ -1,0 +1,47 @@
+==================
+Literals
+==================
+function f() {
+  const a = 0xff
+  const b = 1.25e2
+  const c = 'x'
+  const d = "hello\\nworld"
+  const e = `hello ${name}`
+  const f = true
+  const g = false
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (variable_declaration
+        (identifier)
+        (integer))
+      (variable_declaration
+        (identifier)
+        (float))
+      (variable_declaration
+        (identifier)
+        (char))
+      (variable_declaration
+        (identifier)
+        (string
+          (string_content)
+          (escape_sequence)
+          (string_content)))
+      (variable_declaration
+        (identifier)
+        (template_string
+          (string_content)
+          (template_substitution
+            (identifier))))
+      (variable_declaration
+        (identifier)
+        (true))
+      (variable_declaration
+        (identifier)
+        (false)))))

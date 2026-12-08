@@ -1,0 +1,54 @@
+==================
+Patterns
+==================
+function f(x: int) {
+  const #[a, b] = x
+  const [head, ...tail] = x
+  const {name, age: years} = x
+  match (x) {
+    Some(y) => y,
+    _ => 0
+  }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (block
+      (variable_declaration
+        (tuple_pattern
+          (identifier)
+          (identifier))
+        (identifier))
+      (variable_declaration
+        (array_pattern
+          (identifier)
+          (rest_pattern
+            (identifier)))
+        (identifier))
+      (variable_declaration
+        (struct_pattern
+          (field_pattern
+            (field_identifier))
+          (field_pattern
+            (field_identifier)
+            (identifier)))
+        (identifier))
+      (expression_statement
+        (match_expression
+          (identifier)
+          (match_block
+            (match_arm
+              (constructor_pattern
+                (identifier)
+                (identifier))
+              (identifier))
+            (match_arm
+              (wildcard_pattern)
+              (integer))))))))

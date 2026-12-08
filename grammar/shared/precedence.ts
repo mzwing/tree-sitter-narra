@@ -1,0 +1,18 @@
+export const precedence = {
+  arrow: 0,
+  ternary: 1,
+  or: 2,
+  and: 3,
+  equality: 4,
+  is: 5,
+  relational: 6,
+  bitOr: 7,
+  bitXor: 8,
+  bitAnd: 9,
+  shift: 10,
+  additive: 11,
+  multiplicative: 12,
+  unary: 13,
+  postfix: 14,
+  orPattern: 15,
+}
