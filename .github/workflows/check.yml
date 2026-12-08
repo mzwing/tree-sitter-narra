@@ -1,0 +1,162 @@
+name: Check Codebase
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+defaults:
+  run:
+    # A custom shell string runs a bare `bash {0}` and only the built-in `bash` shell adds -eo pipefail, so spell it out to make a failing command abort the step
+    shell: devenv shell -- bash -eo pipefail {0}
+
+jobs:
+  check:
+    name: Check Codebase (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          # Pull prebuilt narra from mzwing's public binary cache instead of bootstrapping narrac from source
+          extra_nix_config: |
+            extra-substituters = https://nix-cache.service.mzwing.eu.org
+            extra-trusted-public-keys = nix-cache.service.mzwing.eu.org-1:ZI+74ziFu8O5j5jSAz45VTPo09uLYH7O8F2dBYBQYsk=
+
+      - name: Use the devenv cache
+        uses: cachix/cachix-action@v18
+        with:
+          name: devenv
+
+      - name: Install devenv
+        shell: bash
+        run: nix profile add nixpkgs#devenv
+
+      - name: Locate the pnpm store
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: ${{ runner.os }}-pnpm-store-
+
+      - name: Cache Cargo
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock', 'devenv.lock') }}
+          restore-keys: ${{ runner.os }}-cargo-
+
+      - name: Install JS dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check generated parser
+        run: |
+          tree-sitter generate
+          git diff --exit-code src
+
+      - name: Check flake
+        run: nix flake check --no-write-lock-file --print-build-logs
+
+      - name: Lint
+        run: lint
+
+      - name: Test grammar and bindings
+        run: |
+          tree-sitter test
+          cargo test --locked
+          go test ./...
+          python -m unittest discover -s bindings/python/tests
+          pnpm test
+
+      - name: Check Narra corpus
+        if: runner.os == 'Linux'
+        run: check-narra-corpus
+
+  # Nix and devenv do not run on Windows, so this job installs the binding toolchains directly
+  windows:
+    name: Check Codebase (windows-latest)
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+
+      - name: Test Rust binding
+        run: |
+          cargo clippy --all-targets --locked -- -D warnings -W clippy::pedantic
+          cargo test --locked
+
+      - name: Test Go binding
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: Test Python binding
+        run: |
+          python -m pip install ".[core]"
+          python -m unittest discover -s bindings/python/tests
+
+      - name: Test Node.js binding
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test

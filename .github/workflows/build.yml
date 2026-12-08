@@ -1,0 +1,128 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  nix:
+    name: Build Nix Package (${{ matrix.system }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ubuntu-latest
+            system: x86_64-linux
+          - platform: ubuntu-24.04-arm
+            system: aarch64-linux
+          - platform: macos-latest
+            system: aarch64-darwin
+
+    runs-on: ${{ matrix.platform }}
+
+    permissions:
+      contents: read
+      id-token: write
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+
+      - name: Use and populate the firn cache
+        uses: so1ve/firn@v1
+        with:
+          server: https://nix-cache.service.mzwing.eu.org
+
+      - name: Build
+        run: nix build .#packages.${{ matrix.system }}.default --print-build-logs --print-out-paths >> "$FIRN_PATHS_FILE"
+
+  packages:
+    name: Build Packages (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    defaults:
+      run:
+        # A custom shell string runs a bare `bash {0}` and only the built-in `bash` shell adds -eo pipefail, so spell it out to make a failing command abort the step
+        shell: devenv shell -- bash -eo pipefail {0}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            extra-substituters = https://nix-cache.service.mzwing.eu.org
+            extra-trusted-public-keys = nix-cache.service.mzwing.eu.org-1:ZI+74ziFu8O5j5jSAz45VTPo09uLYH7O8F2dBYBQYsk=
+
+      - name: Use the devenv cache
+        uses: cachix/cachix-action@v18
+        with:
+          name: devenv
+
+      - name: Install devenv
+        shell: bash
+        run: nix profile add nixpkgs#devenv
+
+      - name: Locate the pnpm store
+        id: pnpm-store
+        run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: ${{ runner.os }}-pnpm-store-
+
+      - name: Cache Cargo
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: ${{ runner.os }}-build-cargo-${{ hashFiles('Cargo.lock', 'devenv.lock') }}
+          restore-keys: ${{ runner.os }}-build-cargo-
+
+      - name: Build Rust crate
+        run: cargo package --locked
+
+      - name: Build C library (Make)
+        run: |
+          make
+          make install DESTDIR="$RUNNER_TEMP/make-install" PREFIX=/usr
+          make clean
+
+      - name: Build C library (CMake)
+        run: |
+          cmake -B "$RUNNER_TEMP/cmake-build" -DCMAKE_INSTALL_PREFIX=/usr
+          cmake --build "$RUNNER_TEMP/cmake-build"
+          DESTDIR="$RUNNER_TEMP/cmake-install" cmake --install "$RUNNER_TEMP/cmake-build"
+
+      - name: Build Python sdist and wheel
+        run: uv build --out-dir "$RUNNER_TEMP/python-dist"
+
+      - name: Build Node.js addon and package
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm pack --pack-destination "$RUNNER_TEMP/npm-dist"

@@ -4,7 +4,9 @@
   lib,
   pkgs,
   ...
-}: {
+}: let
+  narra = inputs.nur-packages.packages.${pkgs.stdenv.hostPlatform.system}.narra;
+in {
   overlays = [inputs.js-toolchain-overlay.overlays.default];
 
   # The cc crate passes --target=arm64-apple-macosx, the same platform the wrapper spells arm64-apple-darwin
@@ -46,19 +48,34 @@
   };
 
   packages = [
+    pkgs.actionlint
+    pkgs.alejandra
     pkgs.clang-tools
+    pkgs.cmake
+    pkgs.deadnix
     pkgs.oxfmt
     pkgs.oxlint
     pkgs.ruff
     pkgs.shellcheck
     pkgs.shfmt
+    pkgs.statix
     pkgs.stdenv.cc
     pkgs.tree-sitter
-    inputs.nur-packages.packages.${pkgs.stdenv.hostPlatform.system}.narra
+    narra
   ];
 
+  # pnpm links an unbuilt bin stub for tree-sitter-cli, which is installed for dsl.d.ts only
+  enterShell = lib.mkAfter ''
+    export PATH="${lib.makeBinPath [pkgs.tree-sitter]}:$PATH"
+  '';
+
   scripts = {
-    check-narra-corpus.exec = ''bash "$DEVENV_ROOT/scripts/check-narra-corpus.sh" "$@"'';
+    check-narra-corpus.exec = ''
+      if [[ $# -eq 0 ]]; then
+        set -- ${lib.escapeShellArg narra.src}
+      fi
+      bash "$DEVENV_ROOT/scripts/check-narra-corpus.sh" "$@"
+    '';
     lint.exec = ''
       set -euo pipefail
       pids=()

@@ -13,6 +13,7 @@ To use the parser as a library:
 - **Node.js**: `pnpm add github:mzwing/tree-sitter-narra`
 - **Python**: `uv add git+https://github.com/mzwing/tree-sitter-narra`
 - **C**: `make && sudo make install` (or CMake)
+- **Nix**: `github:mzwing/tree-sitter-narra`
 
 ## Development
 
@@ -24,7 +25,7 @@ pnpm install                 # install JS dependencies once
 tree-sitter generate         # regenerate parser C sources
 tree-sitter test             # run corpus and query tests
 lint                         # format, lint, and typecheck all languages
-check-narra-corpus <path>    # parse all valid .nra files in a Narra checkout
+check-narra-corpus [path]    # parse all valid .nra files in Narra or a checkout
 ```
 
 ## Credits
