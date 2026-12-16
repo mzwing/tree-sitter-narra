@@ -2684,19 +2684,6 @@
         }
       ]
     },
-    "yield_expression": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "yield"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_expression"
-        }
-      ]
-    },
     "while_statement": {
       "type": "SEQ",
       "members": [
@@ -3602,6 +3589,19 @@
           }
         ]
       }
+    },
+    "yield_expression": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "yield"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_expression"
+        }
+      ]
     },
     "binary_expression": {
       "type": "CHOICE",

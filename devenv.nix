@@ -103,7 +103,7 @@ in {
     tree-sitter --version
     narrac --version
     tree-sitter test
-    cargo test
+    cargo test --locked
     go test ./...
     python -m unittest discover -s bindings/python/tests
     pnpm test

@@ -1,6 +1,6 @@
 [build-system]
 build-backend = "setuptools.build_meta"
-requires = ["setuptools>=62.4.0", "wheel"]
+requires = ["setuptools>=77.0.3"]
 
 [project]
 authors = [{ name = "mzwing" }]
@@ -12,7 +12,7 @@ classifiers = [
 ]
 description = "Narra grammar for tree-sitter"
 keywords = ["incremental", "parsing", "tree-sitter", "narra"]
-license.text = "MIT"
+license = "MIT"
 name = "tree-sitter-narra"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -25,7 +25,7 @@ Homepage = "https://github.com/mzwing/tree-sitter-narra"
 core = ["tree-sitter>=0.25"]
 
 [dependency-groups]
-dev = ["setuptools>=62.4.0", "tree-sitter>=0.25", "typing-extensions>=4.10", "wheel"]
+dev = ["setuptools>=77.0.3", "tree-sitter>=0.25", "typing-extensions>=4.10"]
 
 [tool.uv]
 cache-keys = [

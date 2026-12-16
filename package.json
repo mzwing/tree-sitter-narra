@@ -42,17 +42,17 @@
     "test": "node --test bindings/node/*_test.js"
   },
   "dependencies": {
-    "node-addon-api": "^8.5.0",
+    "node-addon-api": "^8.9.2",
     "node-gyp-build": "^4.8.4"
   },
   "devDependencies": {
     "@mzwing/oxc-config": "^0.2.0",
-    "oxfmt": "^0.81.0",
-    "oxlint": "^1.97.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.0.2009",
     "prebuildify": "^6.0.1",
-    "tree-sitter": "^0.25.0",
-    "tree-sitter-cli": "^0.27.1"
+    "tree-sitter": "^0.25.1",
+    "tree-sitter-cli": "^0.27.3"
   },
   "peerDependencies": {
     "tree-sitter": "^0.25.0"
@@ -62,5 +62,5 @@
       "optional": true
     }
   },
-  "packageManager": "pnpm@12.28.0"
+  "packageManager": "pnpm@12.29.0"
 }

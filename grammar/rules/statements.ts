@@ -28,7 +28,6 @@ export const statements = {
   break_statement: $ => seq('break', optional(field('label', alias($.identifier, $.label))), $._line_break),
   continue_statement: $ => seq('continue', optional(field('label', alias($.identifier, $.label))), $._line_break),
   yield_statement: $ => seq('yield', optional('*'), $._expression, $._line_break),
-  yield_expression: $ => seq('yield', $._expression),
   while_statement: $ => seq('while', '(', field('condition', $._expression), ')', field('body', $.block)),
   for_of_statement: $ =>
     seq(

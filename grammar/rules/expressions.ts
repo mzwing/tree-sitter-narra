@@ -50,6 +50,7 @@ export const expressions = {
   unary_expression: $ =>
     prec(precedence.unary, seq(field('operator', choice('-', '!', '~')), field('argument', $._expression))),
   await_expression: $ => prec(precedence.unary, seq('await', $._expression)),
+  yield_expression: $ => seq('yield', $._expression),
   binary_expression: $ =>
     choice(
       ...(
