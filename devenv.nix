@@ -39,7 +39,17 @@ in {
     };
     rust = {
       enable = true;
-      channel = "stable";
+      channel = "nightly";
+      components = [
+        "rustc"
+        "cargo"
+        "clippy"
+        "rustfmt"
+        "rust-analyzer"
+        "rust-src"
+      ];
+      cranelift.enable = pkgs.stdenv.hostPlatform.isLinux;
+      wild.enable = pkgs.stdenv.hostPlatform.isLinux;
     };
     go = {
       enable = true;
@@ -102,6 +112,8 @@ in {
   enterTest = ''
     tree-sitter --version
     narrac --version
+    rustc --version
+    rust-analyzer --version
     tree-sitter test
     cargo test --locked
     go test ./...
