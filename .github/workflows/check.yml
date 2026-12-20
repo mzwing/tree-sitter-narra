@@ -37,7 +37,7 @@ jobs:
       - name: Install Nix
         uses: cachix/install-nix-action@v32
         with:
-          # Pull prebuilt narra from mzwing's public binary cache instead of bootstrapping narrac from source
+          # Pull prebuilt nox from mzwing's public binary cache
           extra_nix_config: |
             extra-substituters = https://nix-cache.service.mzwing.eu.org
             extra-trusted-public-keys = nix-cache.service.mzwing.eu.org-1:ZI+74ziFu8O5j5jSAz45VTPo09uLYH7O8F2dBYBQYsk=
@@ -96,7 +96,6 @@ jobs:
           pnpm test
 
       - name: Check Narra corpus
-        if: runner.os == 'Linux'
         run: check-narra-corpus
 
   # Nix and devenv do not run on Windows, so this job installs the binding toolchains directly

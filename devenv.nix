@@ -4,9 +4,7 @@
   lib,
   pkgs,
   ...
-}: let
-  narra = inputs.nur-packages.packages.${pkgs.stdenv.hostPlatform.system}.narra;
-in {
+}: {
   overlays = [inputs.js-toolchain-overlay.overlays.default];
 
   # The cc crate passes --target=arm64-apple-macosx, the same platform the wrapper spells arm64-apple-darwin
@@ -71,7 +69,7 @@ in {
     pkgs.statix
     pkgs.stdenv.cc
     pkgs.tree-sitter
-    narra
+    inputs.nox.packages.${pkgs.stdenv.hostPlatform.system}.nox
   ];
 
   # pnpm links an unbuilt bin stub for tree-sitter-cli, which is installed for dsl.d.ts only
@@ -82,7 +80,7 @@ in {
   scripts = {
     check-narra-corpus.exec = ''
       if [[ $# -eq 0 ]]; then
-        set -- ${lib.escapeShellArg narra.src}
+        set -- ${lib.escapeShellArg "${inputs.narra-src}"}
       fi
       bash "$DEVENV_ROOT/scripts/check-narra-corpus.sh" "$@"
     '';
@@ -111,7 +109,7 @@ in {
 
   enterTest = ''
     tree-sitter --version
-    narrac --version
+    nox --help >/dev/null
     rustc --version
     rust-analyzer --version
     tree-sitter test
@@ -120,5 +118,6 @@ in {
     python -m unittest discover -s bindings/python/tests
     pnpm test
     lint
+    check-narra-corpus
   '';
 }

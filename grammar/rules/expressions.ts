@@ -5,6 +5,7 @@ export const expressions = {
   _expression: $ =>
     choice(
       $.identifier,
+      $._unsafe_identifier,
       $.integer,
       $.float,
       $.string,
@@ -32,6 +33,7 @@ export const expressions = {
       $.index_expression,
       $.tagged_template,
     ),
+  _unsafe_identifier: $ => alias('unsafe', $.identifier),
   parenthesized_expression: $ => seq('(', $._expression, ')'),
   arrow_function: $ =>
     prec.right(

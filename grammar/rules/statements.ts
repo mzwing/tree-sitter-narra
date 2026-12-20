@@ -66,7 +66,7 @@ export const statements = {
   _for_increment: $ => increment($, []),
   labeled_statement: $ =>
     seq(
-      field('label', alias($.identifier, $.label)),
+      field('label', alias(choice($.identifier, 'unsafe'), $.label)),
       ':',
       choice($.while_statement, $.for_statement, $.for_of_statement),
     ),

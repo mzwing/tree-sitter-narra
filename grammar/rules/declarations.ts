@@ -33,7 +33,8 @@ export const declarations = {
   requires_clause: $ => seq('requires', field('condition', $._expression), optional($._line_break)),
   ensures_clause: $ => seq('ensures', field('pattern', $._pattern), optional($._line_break)),
   type_parameters: $ => seq('<', commaSep1(choice($.type_parameter, $.const_parameter, $.effect_parameter)), '>'),
-  type_parameter: $ => seq(field('name', $.identifier), optional(seq(':', sep1(typeName($), '&')))),
+  type_parameter: $ =>
+    seq(field('name', choice($.identifier, alias('effect', $.identifier))), optional(seq(':', sep1(typeName($), '&')))),
   const_parameter: $ => seq('const', field('name', $.identifier), ':', field('type', $._type)),
   effect_parameter: $ => seq('effect', field('name', $.identifier)),
   parameters: $ => seq('(', commaSep($.parameter), ')'),

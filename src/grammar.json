@@ -238,8 +238,11 @@
           }
         },
         {
-          "type": "STRING",
-          "value": "`"
+          "type": "IMMEDIATE_TOKEN",
+          "content": {
+            "type": "STRING",
+            "value": "`"
+          }
         }
       ]
     },
@@ -1058,8 +1061,22 @@
           "type": "FIELD",
           "name": "name",
           "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "effect"
+                },
+                "named": true,
+                "value": "identifier"
+              }
+            ]
           }
         },
         {
@@ -3088,8 +3105,17 @@
           "content": {
             "type": "ALIAS",
             "content": {
-              "type": "SYMBOL",
-              "name": "identifier"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "identifier"
+                },
+                {
+                  "type": "STRING",
+                  "value": "unsafe"
+                }
+              ]
             },
             "named": true,
             "value": "label"
@@ -3137,6 +3163,10 @@
         {
           "type": "SYMBOL",
           "name": "identifier"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_unsafe_identifier"
         },
         {
           "type": "SYMBOL",
@@ -3243,6 +3273,15 @@
           "name": "tagged_template"
         }
       ]
+    },
+    "_unsafe_identifier": {
+      "type": "ALIAS",
+      "content": {
+        "type": "STRING",
+        "value": "unsafe"
+      },
+      "named": true,
+      "value": "identifier"
     },
     "parenthesized_expression": {
       "type": "SEQ",

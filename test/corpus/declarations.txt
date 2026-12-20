@@ -171,3 +171,25 @@ struct Fields {
       (field_declaration
         (field_identifier)
         (type_identifier)))))
+
+==================
+Contextual effect type parameter
+==================
+function g<effect: Show, effect E>(x: effect) {}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (identifier)
+        (type_identifier))
+      (effect_parameter
+        (identifier)))
+    (parameters
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (block)))

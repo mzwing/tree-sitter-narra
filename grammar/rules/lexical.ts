@@ -22,7 +22,7 @@ export const lexical = {
           $.template_substitution,
         ),
       ),
-      '`',
+      token.immediate('`'),
     ),
   template_substitution: $ => seq(token.immediate(prec(2, '${')), $._expression, '}'),
   true: _ => 'true',

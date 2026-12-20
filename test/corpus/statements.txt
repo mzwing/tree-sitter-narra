@@ -71,3 +71,54 @@ function f(xs: Array<int>) {
               (arguments)))))
       (return_statement
         (identifier)))))
+
+==================
+Contextual unsafe identifier and label
+==================
+function f() {
+  let unsafe = 1
+  unsafe = 2
+  unsafe += 1
+  unsafe++
+  unsafe()
+  unsafe: while (unsafe < 5) { break unsafe }
+  unsafe { g() }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (variable_declaration
+        (identifier)
+        (integer))
+      (assignment_statement
+        (identifier)
+        (integer))
+      (compound_assignment_statement
+        (identifier)
+        (integer))
+      (increment_statement
+        (identifier))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments)))
+      (labeled_statement
+        (label)
+        (while_statement
+          (binary_expression
+            (identifier)
+            (integer))
+          (block
+            (break_statement
+              (label)))))
+      (unsafe_block
+        (block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (arguments))))))))

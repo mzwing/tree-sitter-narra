@@ -45,3 +45,50 @@ function f() {
       (variable_declaration
         (identifier)
         (false)))))
+
+==================
+Template edge cases
+==================
+function f() {
+  const a = ``
+  const b = `   `
+  const c = `${name} // ok`
+  const d = `outer ${`inner ${Point { x: 1 }.x}`}`
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameters)
+    (block
+      (variable_declaration
+        (identifier)
+        (template_string))
+      (variable_declaration
+        (identifier)
+        (template_string
+          (string_content)))
+      (variable_declaration
+        (identifier)
+        (template_string
+          (template_substitution
+            (identifier))
+          (string_content)))
+      (variable_declaration
+        (identifier)
+        (template_string
+          (string_content)
+          (template_substitution
+            (template_string
+              (string_content)
+              (template_substitution
+                (member_expression
+                  (struct_expression
+                    (type_identifier)
+                    (field_initializer_list
+                      (field_initializer
+                        (field_identifier)
+                        (integer))))
+                  (property_identifier))))))))))

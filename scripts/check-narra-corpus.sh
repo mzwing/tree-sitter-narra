@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Parses every .nra file of a Narra checkout that `narrac fmt` accepts
+# Parses every .nra file of a Narra checkout that nox accepts
 
 set -euo pipefail
 
@@ -12,7 +12,7 @@ accepted_files() {
   for ((worker = 0; worker < jobs; worker++)); do
     (
       for ((index = worker; index < ${#files[@]}; index += jobs)); do
-        if narrac fmt --stdin <"${files[index]}" >/dev/null 2>&1; then
+        if nox fmt -c /dev/null --stdin <"${files[index]}" >/dev/null 2>&1; then
           printf '%s\n' "${files[index]}"
         fi
       done
