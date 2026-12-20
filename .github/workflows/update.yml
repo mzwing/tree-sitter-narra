@@ -3,7 +3,7 @@ name: Update lock files
 on:
   schedule:
     # After nur-packages' update (08:23) pushes its lock and nox's update (08:38) populates firn, before nur-packages' ~1 h build triggers nix-config
-    - cron: "53 8 * * *"
+    - cron: '53 8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -41,6 +41,6 @@ jobs:
         uses: mzwing/nix-actions/git/commit-and-push@master
         with:
           paths: devenv.lock flake.lock
-          message: "chore: update lockfile"
+          message: 'chore: update lockfile'
           trigger-workflow: build.yml
           github-token: ${{ github.token }}
