@@ -47,7 +47,7 @@
         "rust-src"
       ];
       cranelift.enable = pkgs.stdenv.hostPlatform.isLinux;
-      wild.enable = pkgs.stdenv.hostPlatform.isLinux;
+      mold.enable = pkgs.stdenv.hostPlatform.isLinux;
     };
     go = {
       enable = true;
@@ -58,12 +58,14 @@
   packages = [
     pkgs.actionlint
     pkgs.alejandra
+    pkgs.cargo-nextest
     pkgs.clang-tools
     pkgs.cmake
     pkgs.deadnix
     pkgs.oxfmt
     pkgs.oxlint
     pkgs.ruff
+    pkgs.sccache
     pkgs.shellcheck
     pkgs.shfmt
     pkgs.statix
@@ -111,6 +113,8 @@
     tree-sitter --version
     nox --help >/dev/null
     rustc --version
+    cargo nextest --version
+    sccache --version
     rust-analyzer --version
     tree-sitter test
     cargo test --locked
